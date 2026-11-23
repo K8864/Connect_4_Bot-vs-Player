@@ -26,7 +26,7 @@ class Connect4Engine:
         for i in range(5, -1, -1):
             if(Connect4Engine.board[i][column] == '-'):
                 Connect4Engine.board[i][column] = 'x' if player else 'o'
-                Connect4Engine.player_bool = not Connect4Engine.player_bool
+                Connect4Engine.player_bool = not Connect4Engine.player_bool # switches the player
                 return Connect4Engine.board
         raise ValueError
     
@@ -35,12 +35,12 @@ class Connect4Engine:
         for i in range(6):
             for j in range(7):
                 if(Connect4Engine.board[i][j] != '-'):
-                    if(j < 4 and Connect4Engine.board[i][j] == Connect4Engine.board[i][j+1] == Connect4Engine.board[i][j+2] == Connect4Engine.board[i][j+3]):
+                    if(j < 4 and Connect4Engine.board[i][j] == Connect4Engine.board[i][j+1] == Connect4Engine.board[i][j+2] == Connect4Engine.board[i][j+3]): # horizontal 
                         return Connect4Engine.board[i][j]
-                    if(i < 3 and Connect4Engine.board[i][j] == Connect4Engine.board[i+1][j] == Connect4Engine.board[i+2][j] == Connect4Engine.board[i+3][j]):
+                    if(i < 3 and Connect4Engine.board[i][j] == Connect4Engine.board[i+1][j] == Connect4Engine.board[i+2][j] == Connect4Engine.board[i+3][j]): # vertical
                         return Connect4Engine.board[i][j]
-                    if(i < 3 and j < 4 and Connect4Engine.board[i][j] == Connect4Engine.board[i+1][j+1] == Connect4Engine.board[i+2][j+2] == Connect4Engine.board[i+3][j+3]):
+                    if(i < 3 and j < 4 and Connect4Engine.board[i][j] == Connect4Engine.board[i+1][j+1] == Connect4Engine.board[i+2][j+2] == Connect4Engine.board[i+3][j+3]): # diagonal \
                         return Connect4Engine.board[i][j]
-                    if(i < 3 and j > 2 and Connect4Engine.board[i][j] == Connect4Engine.board[i+1][j-1] == Connect4Engine.board[i+2][j-2] == Connect4Engine.board[i+3][j-3]):
+                    if(i < 3 and j > 2 and Connect4Engine.board[i][j] == Connect4Engine.board[i+1][j-1] == Connect4Engine.board[i+2][j-2] == Connect4Engine.board[i+3][j-3]): # diagonal /
                         return Connect4Engine.board[i][j]
         return '-'

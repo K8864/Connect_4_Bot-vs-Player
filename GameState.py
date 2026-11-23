@@ -1,5 +1,3 @@
-
-
 class GameState:
     def __init__(self, board, turn_bool):
         self.board = board

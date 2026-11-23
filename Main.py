@@ -1,7 +1,7 @@
-import Connect4Game
+import Connect4GameUI
 
 def main():
-    game = Connect4Game.Connect4Game()
+    game = Connect4GameUI.Connect4Game()
     game.run()
 
 if __name__ == "__main__":
