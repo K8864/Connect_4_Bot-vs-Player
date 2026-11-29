@@ -1,20 +1,24 @@
 import pygame
 import Connect4Engine
+import Connect4AI
 
 class Connect4Game:
-    engine = Connect4Engine.Connect4Engine()
+    engine: Connect4Engine
+    ai: Connect4AI
     x_size = 700
     y_size = 600
     running = False
     screen = None
 
-    def __init__(self):
+    def __init__(self, engine, ai):
         pygame.init()
         self.screen = pygame.display.set_mode((Connect4Game.x_size, Connect4Game.y_size), pygame.RESIZABLE)
         pygame.display.set_caption("Connect 4")
         self.font = pygame.font.SysFont(None, 64)
         self.running = True
-        self.engine.set_turn(self.engine.get_turn())
+        # self.engine.set_turn(self.engine.get_turn())
+        self.engine = engine
+        self.ai = ai
 
     # draws the board on the screen, which is just a 7x6 grid of rectangles, with red for player 1, yellow for player 2, and white for unclaimed
     def draw_board(self):
